@@ -11,7 +11,7 @@
 | 种子 | 不适用（无随机数生成器） |
 | 重跑命令 | `python tools/gen.py` |
 | 产出规模 | 7 条岗位泳道 / 18 个业务步骤 / 2 个排他网关 / 3 个提醒定时事件 / 23 个节点 24 条边 / 7 个报名状态 / 3 条闭门会保密规则 / drawio + PNG + 4 张分段图 + PDF + 5 sheet xlsx |
-| PII 扫描 | `python tools/pii_scan.py` → `scanned=35 hits=0`（手机号 / 邮箱 / 身份证 / 银行卡 四类正则） |
+| PII 扫描 | `python tools/pii_scan.py` → `scanned=36 hits=0`（手机号 / 邮箱 / 身份证 / 银行卡 四类正则） |
 
 ## 虚构声明
 

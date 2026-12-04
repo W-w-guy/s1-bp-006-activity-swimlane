@@ -1,0 +1,5 @@
+drawio 源文件 sha256：8e5f2f931aeb088715f9d5157104c94269a65b7b435635b1427eabaee59baf87（纯文本 XML，跨平台字节一致，作为图的契约对象）
+PNG 尺寸：6825x1350；节点 23 个；边 24 条
+PNG 与 PDF 的字节不进 SHA256SUMS：matplotlib / reportlab 的渲染结果依赖字体文件与库版本，同一份代码在 Windows 与 Ubuntu 生成的字节必然不同（实测重跑 gen 后 png 与 pdf 各 1 条 FAILED）。
+复核图结构时请比对：① drawio 的 sha256；② 本文件的节点与边数；③ steps.csv 的行与列。
+复核命令：python -c "import hashlib;print(hashlib.sha256(open('docs/activity_flow.drawio','rb').read()).hexdigest())"

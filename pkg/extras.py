@@ -191,5 +191,23 @@ def write_extras(docs):
 
     p5 = _xlsx(os.path.join(docs, "activity_flow.xlsx"))
     out.append(p5)
+
+    # PNG/PDF 字节含字体与渲染器差异、跨平台不可比，故另出「可比的渲染摘要」：
+    # drawio 是纯文本 XML，跨平台字节必然一致，作为图的契约对象。
+    import hashlib
+    dx = os.path.join(docs, "activity_flow.drawio")
+    h_drawio = hashlib.sha256(open(dx, "rb").read()).hexdigest()
+    from PIL import Image as PILImage
+    iw, ih = PILImage.open(os.path.join(docs, "activity_flow.png")).size
+    p6 = T.write_text(os.path.join(docs, "render_digest.txt"), [
+        "drawio 源文件 sha256：%s（纯文本 XML，跨平台字节一致，作为图的契约对象）" % h_drawio,
+        "PNG 尺寸：%dx%d；节点 %d 个；边 %d 条" % (iw, ih, len(E.STEPS), len(E.edges())),
+        "PNG 与 PDF 的字节不进 SHA256SUMS：matplotlib / reportlab 的渲染结果依赖字体文件与库版本，"
+        "同一份代码在 Windows 与 Ubuntu 生成的字节必然不同（实测重跑 gen 后 png 与 pdf 各 1 条 FAILED）。",
+        "复核图结构时请比对：① drawio 的 sha256；② 本文件的节点与边数；③ steps.csv 的行与列。",
+        "复核命令：python -c \"import hashlib;print(hashlib.sha256(open('docs/activity_flow.drawio','rb').read()).hexdigest())\"",
+    ])
+    print("drawio sha256=%s" % h_drawio)
+    out.append(p6)
     out += p3s
     return out
